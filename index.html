@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a5a49">
+  <meta name="theme-color" content="#094038">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="description" content="Haviko verbindet Restaurantbetrieb, Reservierungen, Tische, Bestellungen und Team in einem Arbeitsbereich.">
   <meta name="application-name" content="Haviko">
@@ -11,7 +11,7 @@
   <meta name="apple-itunes-app" content="app-id=6794772408, app-argument=https://haviko.de/">
   <link rel="preconnect" href="https://dlapwemckfhxklytbqkk.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//dlapwemckfhxklytbqkk.supabase.co">
-  <meta name="theme-color" content="#00866a">
+  <meta name="theme-color" content="#094038">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=7">
   <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon-48.png?v=7">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/haviko-icon-192.png?v=7">
@@ -1565,6 +1565,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/landing.css?v=1">
+  <link rel="stylesheet" href="/haviko-app.css?v=1">
 </head>
 <body class="gate-locked">
   <div class="offline-banner hidden" id="offline-banner" role="status">
@@ -1611,180 +1613,211 @@
   </section>
 
   <div id="site-content" inert aria-hidden="true">
-    <section class="landing-page hidden" id="landing-page">
-      <nav class="landing-navigation" aria-label="Haviko">
-        <div class="landing-navigation-inner">
-          <a class="servora-wordmark" href="./" aria-label="Haviko Startseite">
-            <img class="servora-mark" src="./assets/haviko-app-icon.png" alt="">
+    <section class="landing-page hidden hv-landing" id="landing-page">
+      <nav class="hvl-nav" aria-label="Haviko">
+        <div class="hvl-wrap hvl-nav-inner">
+          <a class="hvl-logo" href="./" aria-label="Haviko Startseite">
+            <img src="./assets/haviko-app-icon.png" alt="" width="36" height="36">
             <span>Haviko</span>
           </a>
-          <div class="landing-actions">
-            <a class="landing-login" href="https://gastportal.haviko.de/">Gastportal</a>
-            <a class="landing-login" href="https://login.haviko.de/">Anmelden</a>
-            <a class="landing-register" href="https://login.haviko.de/?mode=register">Restaurant erstellen</a>
+          <div class="hvl-nav-links">
+            <a href="#restaurants">Für Restaurants</a>
+            <a href="#gaeste">Für Gäste</a>
+            <a href="#preise">Preise</a>
+          </div>
+          <div class="hvl-nav-actions">
+            <a class="hvl-btn hvl-btn-ghost" href="https://login.haviko.de/">Anmelden</a>
+            <a class="hvl-btn hvl-btn-primary" href="https://login.haviko.de/?mode=register">Kostenlos starten</a>
           </div>
         </div>
       </nav>
 
-      <section class="landing-hero">
-        <div class="landing-hero-inner">
-          <p class="landing-kicker">Restaurantbetrieb in einem System</p>
-          <h1>Mehr Überblick. Weniger Umwege.</h1>
-          <p class="landing-lead">
-            Haviko verbindet Reservierungen, Tische, Bestellungen, Küche, Schichten
-            und Auswertungen in einem gemeinsamen Arbeitsbereich.
-          </p>
-          <div class="landing-hero-actions">
-            <a class="primary-link" href="https://login.haviko.de/">Bei Haviko anmelden</a>
-            <a class="secondary-link" href="https://login.haviko.de/?mode=register">Restaurant erstellen</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="landing-features">
-        <div class="landing-features-inner">
-          <p class="landing-kicker">Haviko im Betrieb</p>
-          <h2>Vom ersten Gast bis zum Tagesabschluss.</h2>
-          <div class="landing-feature-grid">
-            <article class="landing-feature">
-              <span class="landing-feature-mark" aria-hidden="true">1</span>
-              <h3>Reservierungen und Tische</h3>
-              <p>Plane Besuche, platziere Gäste und behalte Bereiche und Auslastung im Blick.</p>
-            </article>
-            <article class="landing-feature">
-              <span class="landing-feature-mark" aria-hidden="true">2</span>
-              <h3>Bestellung und Küche</h3>
-              <p>Bestellungen laufen von Service und Theke direkt an die richtige Station.</p>
-            </article>
-            <article class="landing-feature">
-              <span class="landing-feature-mark" aria-hidden="true">3</span>
-              <h3>Team und Betrieb</h3>
-              <p>Schichten, Rollen und betriebliche Kennzahlen bleiben zentral organisiert.</p>
-            </article>
-            <article class="landing-feature">
-              <span class="landing-feature-mark" aria-hidden="true">4</span>
-              <h3>Gastportal</h3>
-              <p>Gäste öffnen Reservierungen, digitale Rechnungen, Feedback und Stempelkarten über persönliche Links oder die eigene Gastportal-App.</p>
-            </article>
-            <article class="landing-feature">
-              <span class="landing-feature-mark" aria-hidden="true">5</span>
-              <h3>Team-Chat</h3>
-              <p>1-zu-1-Chats und Gruppenchats fürs Team direkt in Haviko, mit Lesebestätigungen und privatem Nachrichtenverlauf.</p>
-            </article>
-            <article class="landing-feature">
-              <span class="landing-feature-mark" aria-hidden="true">6</span>
-              <h3>Kontosicherheit</h3>
-              <p>Zwei-Faktor-Authentifizierung per E-Mail-Code oder Passkey schützt Restaurant- und Mitarbeiterkonten zusätzlich.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="landing-apps">
-        <div class="landing-apps-inner">
-          <p class="landing-kicker">Zwei Apps, ein System</p>
-          <h2>Für Betrieb und Gäste, jeweils die passende App.</h2>
-          <div class="landing-app-grid">
-            <article class="landing-app-card">
-              <img class="landing-app-icon" src="./assets/haviko-app-icon.png" alt="">
-              <h3>Haviko: Kasse &amp; Restaurant</h3>
-              <p>Für Restaurantleitung und Team: Tische, Bestellungen, Küche, Reservierungen, Schichten, Team-Chat und Auswertungen an einem Ort.</p>
-              <a href="https://apps.apple.com/app/id6794772408">Im App Store ansehen</a>
-            </article>
-            <article class="landing-app-card">
-              <img class="landing-app-icon" src="./assets/haviko-guest-app-icon.png" alt="">
-              <h3>Haviko Gastportal</h3>
-              <p>Für Gäste: persönlicher QR-Code, Stempelkarte, Gutscheine, digitale Rechnungen und Besuchsverlauf bei allen Haviko-Restaurants.</p>
-              <a href="https://apps.apple.com/app/id6796907761">Im App Store ansehen</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="landing-flow">
-        <div class="landing-flow-inner">
-          <p class="landing-kicker">So funktioniert's</p>
-          <h2>In drei Schritten startklar.</h2>
-          <div class="landing-flow-grid">
-            <article class="landing-flow-step">
-              <div class="landing-flow-step-number" aria-hidden="true">1</div>
-              <h3>Restaurant registrieren</h3>
-              <p>Name, Adresse und Öffnungszeiten eintragen - kostenlos und ohne Vertragsbindung. Rechtliche Angaben können jederzeit nachgereicht werden.</p>
-            </article>
-            <article class="landing-flow-step">
-              <div class="landing-flow-step-number" aria-hidden="true">2</div>
-              <h3>Team einladen, Betrieb einrichten</h3>
-              <p>Mitarbeitende, Tische, Produkte und Stationen anlegen. Jede Rolle bekommt genau die Rechte, die sie braucht.</p>
-            </article>
-            <article class="landing-flow-step">
-              <div class="landing-flow-step-number" aria-hidden="true">3</div>
-              <h3>Gäste bedienen</h3>
-              <p>Reservierungen, Bestellungen und Zahlungen laufen direkt über Haviko - inklusive digitaler Rechnungen fürs Gastportal.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="landing-trust">
-        <div class="landing-trust-inner">
-          <p class="landing-kicker">Vertrauen &amp; Sicherheit</p>
-          <h2>Für den täglichen Betrieb gebaut.</h2>
-          <div class="landing-trust-grid">
-            <article class="landing-trust-item">
-              <h3>Verschlüsselte Übertragung</h3>
-              <p>Alle Daten werden verschlüsselt zwischen App und Server übertragen.</p>
-            </article>
-            <article class="landing-trust-item">
-              <h3>Zwei-Faktor-Authentifizierung</h3>
-              <p>Konten lassen sich zusätzlich per E-Mail-Code oder Passkey absichern.</p>
-            </article>
-            <article class="landing-trust-item">
-              <h3>Datenschutz nach DSGVO</h3>
-              <p>Serverstandort und Datenverarbeitung folgen den europäischen Datenschutzvorgaben.</p>
-            </article>
-            <article class="landing-trust-item">
-              <h3>Regelmäßige Backups</h3>
-              <p>Restaurantdaten werden laufend gesichert, damit im Betrieb nichts verloren geht.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="landing-compat">
-        <div class="landing-compat-inner">
-          <div class="landing-compat-item">
-            <h3>Haviko App</h3>
-            <p>iPhone mit iOS 16 oder neuer. Für Restaurantleitung und Team, auch auf mehreren Geräten gleichzeitig nutzbar.</p>
-          </div>
-          <div class="landing-compat-item">
-            <h3>Gastportal</h3>
-            <p>Als App für iPhone (iOS 16 oder neuer) oder direkt im Browser - ganz ohne Installation, per persönlichem Link.</p>
-          </div>
-          <div class="landing-compat-item">
-            <h3>Online-Reservierung</h3>
-            <p>Funktioniert in jedem modernen Browser, auf Smartphone, Tablet und Desktop.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="landing-plus">
-        <div class="landing-plus-inner">
-          <div>
-            <p class="landing-kicker">Haviko+</p>
-            <h2>Mehr Funktionen für wachsende Restaurants.</h2>
-            <p class="landing-lead">
-              Die Grundfunktionen von Haviko sind für jedes Restaurant kostenlos.
-              Haviko+ schaltet erweiterte Funktionen frei, sobald dein Betrieb wächst.
+      <header class="hvl-hero">
+        <div class="hvl-wrap hvl-hero-inner">
+          <div class="hvl-hero-copy">
+            <p class="hvl-chip hvl-chip-light">Kasse · Bestellungen · Reservierungen · Gäste</p>
+            <h1>Dein Restaurant.<br>In einer App.</h1>
+            <p class="hvl-lead">
+              Haviko verbindet Kasse, Tische, Küche, Abholung, Lieferung und Team mit einer
+              eigenen App für deine Gäste. Ohne Provision auf Bestellungen.
             </p>
-            <a class="primary-link" href="https://login.haviko.de/?mode=register" style="display:inline-flex;min-height:48px;padding:12px 18px;border-radius:7px;font-weight:800;text-decoration:none;background:white;color:var(--forest-deep);">Kostenlos starten</a>
+            <div class="hvl-hero-actions">
+              <a class="hvl-btn hvl-btn-white" href="https://login.haviko.de/?mode=register">Restaurant kostenlos erstellen</a>
+              <a class="hvl-btn hvl-btn-glass" href="#restaurants">So funktioniert's</a>
+            </div>
+            <ul class="hvl-hero-facts">
+              <li><strong>0 %</strong><span>Provision auf Bestellungen</span></li>
+              <li><strong>2 Apps</strong><span>Business und Gastportal</span></li>
+              <li><strong>iPhone</strong><span>und im Browser</span></li>
+            </ul>
           </div>
-          <ul class="landing-plus-list">
-            <li>Zusätzliche Mitarbeitende und Geräte über das Grundkontingent hinaus</li>
-            <li>Erweiterte Analysen und Auswertungen</li>
-            <li>Datenexporte für Buchhaltung und Controlling</li>
-            <li>Individuelle Gutscheine und Treueaktionen</li>
-            <li>Priorisierter Support</li>
-          </ul>
+
+          <div class="hvl-devices" aria-hidden="true">
+            <div class="hvl-phone hvl-phone-back">
+              <div class="hvl-screen hvl-screen-guest">
+                <div class="hvl-g-cover"><span>🍕</span></div>
+                <div class="hvl-g-body">
+                  <div class="hvl-g-name">Trattoria Lupo</div>
+                  <div class="hvl-g-facts"><span>★ 4,8</span><span>15–20 Min.</span><span>Abholung</span></div>
+                  <div class="hvl-g-points">+12 Haviko Punkte bei dieser Bestellung</div>
+                  <div class="hvl-g-item"><span class="hvl-g-tile">🍝</span><span><b>Tagliatelle al ragù</b><em>ab 12,50 €</em></span><i>+</i></div>
+                  <div class="hvl-g-item"><span class="hvl-g-tile orange">🍕</span><span><b>Pizza Diavola</b><em>ab 11,00 €</em></span><i>2</i></div>
+                  <div class="hvl-g-item"><span class="hvl-g-tile blue">🥗</span><span><b>Insalata mista</b><em>8,50 €</em></span><i>+</i></div>
+                  <div class="hvl-g-cart"><span>3 Artikel</span><b>Zur Kasse · 34,50 €</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="hvl-phone hvl-phone-front">
+              <div class="hvl-screen">
+                <div class="hvl-b-title">Live-Bestellungen</div>
+                <div class="hvl-b-hero">
+                  <small>Umsatz heute</small>
+                  <strong>1.284,50 €</strong>
+                  <small>42 Bestellungen · 18 Reservierungen</small>
+                </div>
+                <div class="hvl-b-tabs"><span class="on">Neu <b>2</b></span><span>In Arbeit <b>3</b></span><span>Fertig <b>1</b></span></div>
+                <div class="hvl-b-card"><span class="hvl-b-dot">T4</span><span><b>2× Margherita, 1× Cola</b><em>Tisch 4 · gerade eben</em></span><span class="hvl-b-pill">Annehmen</span></div>
+                <div class="hvl-b-card"><span class="hvl-b-dot orange">AB</span><span><b>Abholung · Lena</b><em>Fertig um 12:45</em></span><span class="hvl-b-ring">14</span></div>
+                <div class="hvl-b-card"><span class="hvl-b-dot blue">🛵</span><span><b>Lieferung · Jonas</b><em>Unterwegs</em></span><span class="hvl-b-pill blue">Live</span></div>
+                <div class="hvl-b-button">Neue Bestellung</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="hvl-section" id="restaurants">
+        <div class="hvl-wrap">
+          <div class="hvl-head">
+            <p class="hvl-chip">Haviko Business</p>
+            <h2>Alles, was dein Betrieb jeden Tag braucht.</h2>
+            <p>Eine App für Inhaber, Service, Küche, Bar und Fahrer. Jede Rolle sieht genau das, was sie braucht.</p>
+          </div>
+          <div class="hvl-bento">
+            <article class="hvl-card hvl-card-wide hvl-card-green">
+              <span class="hvl-icon">⚡</span>
+              <h3>Live-Bestellungen</h3>
+              <p>Neue, laufende und fertige Bestellungen auf einen Blick. Annehmen, Zubereitungszeit wählen, kassieren – mit Countdown für jede Abholung.</p>
+              <div class="hvl-mini-tabs"><span class="on">Neu 2</span><span>In Arbeit 3</span><span>Fertig 1</span></div>
+            </article>
+            <article class="hvl-card">
+              <span class="hvl-icon">🧾</span>
+              <h3>Kasse mit TSE</h3>
+              <p>Tische, Rechnungen teilen, Bar- und Kartenzahlung, Belege und Tagesabschluss.</p>
+            </article>
+            <article class="hvl-card">
+              <span class="hvl-icon">👨‍🍳</span>
+              <h3>Küche und Bar</h3>
+              <p>Bestellungen gehen direkt an die richtige Station – als Bon oder auf dem Display.</p>
+            </article>
+            <article class="hvl-card">
+              <span class="hvl-icon">📅</span>
+              <h3>Reservierungen</h3>
+              <p>Online-Reservierung, Tischplan und Bereiche. Gäste buchen rund um die Uhr.</p>
+            </article>
+            <article class="hvl-card">
+              <span class="hvl-icon">🛵</span>
+              <h3>Eigene Fahrer</h3>
+              <p>Fahrer legst du wie Mitarbeitende an. Sie sehen nur ihre Lieferungen und die Navigation.</p>
+            </article>
+            <article class="hvl-card hvl-card-wide">
+              <span class="hvl-icon">👥</span>
+              <h3>Team und Schichten</h3>
+              <p>Rollen, Dienstplan, Zeiterfassung und Team-Chat in derselben App.</p>
+            </article>
+            <article class="hvl-card hvl-card-wide">
+              <span class="hvl-icon">📸</span>
+              <h3>Speisekarte mit Fotos und Größen</h3>
+              <p>Produkte mit Foto, Beschreibung, Allergenen und Größen wie Klein und Groß. Jedes Foto und jeder Text wird vor der Veröffentlichung automatisch geprüft.</p>
+            </article>
+            <article class="hvl-card hvl-card-wide">
+              <span class="hvl-icon">📊</span>
+              <h3>Auswertungen</h3>
+              <p>Umsatz, beliebte Gerichte und Auslastung – in der App und im Web-Dashboard.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="hvl-section hvl-guest" id="gaeste">
+        <div class="hvl-wrap hvl-split">
+          <div class="hvl-split-copy">
+            <p class="hvl-chip">Haviko Gastportal</p>
+            <h2>Deine Gäste bestellen direkt bei dir.</h2>
+            <p>Mit der kostenlosen Gastportal-App oder im Browser: Speisekarte ansehen, zur Abholung bestellen, reservieren und Punkte sammeln.</p>
+            <ul class="hvl-checks">
+              <li><b>Abholung bestellen</b> mit Live-Status bis zur Ausgabe, auch auf dem Sperrbildschirm.</li>
+              <li><b>Haviko Punkte:</b> 1 Punkt pro Euro, 100 Punkte = 1 € Rabatt bei jedem Haviko-Restaurant.</li>
+              <li><b>Wallet</b> mit QR-Code, Stempelkarten, Gutscheinen und digitalen Rechnungen.</li>
+              <li><b>Reservieren</b> und Besuche bewerten – alles an einem Ort.</li>
+            </ul>
+            <div class="hvl-hero-actions">
+              <a class="hvl-btn hvl-btn-primary" href="https://apps.apple.com/app/id6796907761">Gastportal im App Store</a>
+              <a class="hvl-btn hvl-btn-soft" href="https://gastportal.haviko.de/">Im Browser öffnen</a>
+            </div>
+          </div>
+          <div class="hvl-wallet" aria-hidden="true">
+            <div class="hvl-wallet-card">
+              <div class="hvl-wallet-top"><span>Haviko Punkte</span><span class="hvl-coin">H</span></div>
+              <strong>1.240</strong>
+              <small>= 12,40 € Rabatt verfügbar</small>
+              <div class="hvl-wallet-bar"><i style="width:62%"></i></div>
+            </div>
+            <div class="hvl-order-card">
+              <div class="hvl-order-ring"><span>8</span><small>Min.</small></div>
+              <div><b>In Zubereitung</b><em>Trattoria Lupo · Abholung 12:45</em></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hvl-section">
+        <div class="hvl-wrap">
+          <div class="hvl-head">
+            <p class="hvl-chip">In drei Schritten</p>
+            <h2>Heute anmelden, heute loslegen.</h2>
+          </div>
+          <ol class="hvl-steps">
+            <li><span>1</span><h3>Restaurant erstellen</h3><p>Name, Adresse und Öffnungszeiten eintragen. Kostenlos und ohne Vertrag.</p></li>
+            <li><span>2</span><h3>Speisekarte und Team</h3><p>Produkte, Tische und Stationen anlegen und das Team mit eigenen Zugängen einladen.</p></li>
+            <li><span>3</span><h3>Gäste bedienen</h3><p>Bestellungen, Abholung und Reservierungen laufen ab sofort über Haviko.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="hvl-section" id="preise">
+        <div class="hvl-wrap">
+          <div class="hvl-pricing">
+            <div class="hvl-pricing-copy">
+              <p class="hvl-chip hvl-chip-light">Preise</p>
+              <h2>Kostenlos starten.<br>Haviko+ wenn du wächst.</h2>
+              <p>Die Grundfunktionen sind für jedes Restaurant kostenlos. Auf Abhol-Bestellungen über das Gastportal zahlst du keine Provision.</p>
+              <a class="hvl-btn hvl-btn-white" href="https://login.haviko.de/?mode=register">Kostenlos starten</a>
+            </div>
+            <ul class="hvl-plus-list">
+              <li>Mehr Mitarbeitende und Geräte</li>
+              <li>Erweiterte Auswertungen</li>
+              <li>Datenexporte für die Buchhaltung</li>
+              <li>Eigene Gutscheine und Treueaktionen</li>
+              <li>Eigene Akzentfarbe im Gastportal</li>
+              <li>Priorisierter Support</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="hvl-section hvl-apps">
+        <div class="hvl-wrap hvl-app-row">
+          <a class="hvl-app" href="https://apps.apple.com/app/id6794772408">
+            <img src="./assets/haviko-app-icon.png" alt="" width="64" height="64">
+            <span><b>Haviko <i class="hvl-capsule">Business</i></b><em>Für Restaurant und Team · iPhone, iOS 16+</em></span>
+            <span class="hvl-arrow">→</span>
+          </a>
+          <a class="hvl-app" href="https://apps.apple.com/app/id6796907761">
+            <img src="./assets/haviko-guest-app-icon.png" alt="" width="64" height="64">
+            <span><b>Haviko <i class="hvl-capsule">Gastportal</i></b><em>Für Gäste · iPhone und Browser</em></span>
+            <span class="hvl-arrow">→</span>
+          </a>
         </div>
       </section>
     </section>
