@@ -206,3 +206,8 @@
   .hvl-phone-back { display: none; }
   .hvl-phone-front { width: 250px; right: 50%; transform: translateX(50%) rotate(2deg); }
 }
+.hvl-icon { color: var(--hv-green, #09735c); }
+.hvl-card-green .hvl-icon { color: #fff; }
+.hvl-g-cover svg { width: 44px; height: 44px; color: #fff; }
+.hvl-g-tile svg, .hvl-b-dot svg { width: 18px; height: 18px; }
+.hvl-g-facts svg { vertical-align: -1px; color: #e9a400; }
