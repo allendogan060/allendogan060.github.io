@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Abholshop · HAVIKO</title>
+  <link rel="stylesheet" href="./shop.css">
+  <script type="module" src="./shop.js"></script>
+  <link rel="stylesheet" href="/haviko-app.css?v=1">
+</head>
+<body>
+  <header>
+    <div id="cover" class="cover"></div>
+    <div class="restaurant-heading">
+      <img id="logo" class="logo" alt="" hidden>
+      <div><p class="brand">HAVIKO</p><h1 id="restaurant">Abholshop</h1><p id="hours"></p></div>
+    </div>
+  </header>
+  <main>
+    <p id="message" role="status">Shop wird geladen …</p>
+    <nav id="sections" class="sections" aria-label="Restaurant" hidden>
+      <button type="button" data-view="order" aria-pressed="true">Bestellen</button>
+      <button type="button" data-view="menu" aria-pressed="false">Speisekarte</button>
+      <button type="button" data-view="info" aria-pressed="false">Info</button>
+    </nav>
+    <nav id="categories" aria-label="Gerichte filtern" hidden></nav>
+    <section id="catalog" aria-label="Speisekarte" hidden></section>
+    <section id="info" hidden><h2>Restaurant</h2><p id="description"></p><p id="address"></p></section>
+    <form id="checkout" tabindex="-1" hidden>
+      <h2>Deine Abholung</h2>
+      <p id="total"></p>
+      <p>Du bezahlst direkt im Restaurant.</p>
+      <label>Name <input id="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+      <label>Telefon <input id="phone" type="tel" autocomplete="tel" minlength="6" maxlength="32" required></label>
+      <p class="fine">Das Restaurant verwendet diese Angaben, um deine Bestellung zu bearbeiten und dich bei Rückfragen zu erreichen. <a href="/datenschutz/">Datenschutz</a></p>
+      <button id="submit" type="submit" disabled>Zahlungspflichtig zur Abholung bestellen</button>
+    </form>
+    <section id="tracking" hidden>
+      <h2>Deine Bestellung</h2>
+      <p id="order-status" role="status"></p>
+      <a id="order-receipt" hidden>Digitalen Kassenbeleg öffnen</a>
+      <a id="order-reversal-receipt" hidden>Stornobeleg öffnen</a>
+      <ol id="order-timeline" aria-label="Bestellverlauf"></ol>
+      <button id="refresh" type="button">Status aktualisieren</button>
+      <button id="order-again" type="button" hidden>Erneut bestellen</button>
+    </section>
+  </main>
+  <div id="basket" class="basket" hidden>
+    <button id="basket-button" type="button"><span id="basket-count"></span><strong id="basket-total"></strong></button>
+  </div>
+  <footer><a href="/impressum/">Impressum</a> <a href="/datenschutz/">Datenschutz</a></footer>
+</body>
+</html>

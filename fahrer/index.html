@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>HAVIKO Fahrer</title>
+  <link rel="stylesheet" href="../r/shop.css">
+  <script defer src="./jsQR.js"></script>
+  <script type="module" src="./driver.js"></script>
+  <link rel="stylesheet" href="/haviko-app.css?v=1">
+</head>
+<body>
+  <header><div class="restaurant-heading"><div><p class="brand">HAVIKO</p><h1>Fahrer</h1></div></div></header>
+  <main>
+    <p id="message" role="status"></p>
+    <form id="login">
+      <label>E-Mail <input id="email" type="email" autocomplete="email" required></label>
+      <button id="send" type="submit">Anmeldecode anfordern</button>
+    </form>
+    <form id="verify" hidden>
+      <label>Anmeldecode <input id="code" inputmode="numeric" autocomplete="one-time-code" required></label>
+      <button type="submit">Anmelden</button>
+      <button id="change-email" type="button">E-Mail ändern</button>
+    </form>
+    <section id="workspace" hidden>
+      <h2>Deine Lieferungen</h2>
+      <div id="runs"></div>
+    </section>
+    <section id="scanner" hidden>
+      <h2>Liefercode scannen</h2>
+      <button id="scan" type="button">Kamera öffnen</button>
+      <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+    </section>
+    <section id="settings" hidden>
+      <h2>Einstellungen</h2>
+      <p id="account-email"></p>
+      <button id="logout" type="button">Abmelden</button>
+    </section>
+  </main>
+  <nav class="basket" id="tools" aria-label="Fahrerwerkzeuge" hidden>
+    <button id="orders-tab" type="button">Bestellungen</button>
+    <button id="scan-tab" type="button">Scannen</button>
+    <button id="settings-tab" type="button">Einstellungen</button>
+  </nav>
+</body>
+</html>
