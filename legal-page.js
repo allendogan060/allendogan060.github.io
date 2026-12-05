@@ -49,7 +49,7 @@
 
       root.innerHTML = `
         <h1>${escapeHTML(doc.title)}</h1>
-        <p class="legal-meta">Stand: ${updated ? escapeHTML(updated) : "—"} · Version ${escapeHTML(doc.version)} · gilt für die Haviko Restaurant-App und das Haviko Gastportal</p>
+        <p class="legal-meta">Stand: ${updated ? escapeHTML(updated) : "—"} · Version ${escapeHTML(doc.version)} · gilt einheitlich für alle Haviko-Apps und Webseiten</p>
         ${(doc.sections || []).map((section) => `
           <section>
             <h2>${escapeHTML(section.title)}</h2>
