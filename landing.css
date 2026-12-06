@@ -44,6 +44,8 @@
 .hvl-nav-inner { min-height: 68px; display: flex; align-items: center; gap: 24px; }
 .hvl-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--hv-forest); text-decoration: none; font-family: var(--hv-rounded); font-size: 23px; font-weight: 850; letter-spacing: -.02em; }
 .hvl-logo img { border-radius: 24%; box-shadow: 0 6px 14px rgba(9,64,56,.2); }
+.hvl-logo img.hvl-wm { border-radius: 0; box-shadow: none; display: block; height: 26px; width: auto; }
+.hvl-foot .hvl-logo img.hvl-wm { height: 24px; }
 .hvl-nav-links { display: flex; gap: 4px; margin-left: 12px; }
 .hvl-nav-links a { padding: 9px 13px; border-radius: 999px; color: var(--hv-muted); font-weight: 650; font-size: 15px; text-decoration: none; }
 .hvl-nav-links a:hover { color: var(--hv-forest); background: rgba(9,115,92,.07); }
