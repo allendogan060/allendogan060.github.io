@@ -4,7 +4,8 @@
   const KEY = "sb_publishable_VeeQLARNn-sULZ4snvp3HA_Hd78H5RN";
   const COOKIE = "haviko_id_session";
   const ACCOUNT = "https://account.haviko.de/";
-  const here = location.pathname.startsWith("/gastro") ? "business" : "websites";
+  const path = location.pathname;
+  const here = path.startsWith("/gastro") ? "business" : path.startsWith("/websites") ? "builder" : path.startsWith("/domains") ? "domains" : "account";
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const svg = (d) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
   const I = {
@@ -24,11 +25,12 @@
     document.cookie = COOKIE + "=" + encodeURIComponent(JSON.stringify(slim)) + "; Max-Age=2592000; Path=/; Domain=.haviko.de; Secure; SameSite=Lax";
   }
   function setLoginLinks() {
-    const next = encodeURIComponent(location.origin + location.pathname);
-    document.querySelectorAll('.hvl-nav-actions a[href^="https://login.haviko.de/"]').forEach((a) => {
-      const reg = a.href.includes("mode=register");
-      if (here === "business") a.href = reg ? "https://login.haviko.de/?mode=register" : ACCOUNT + "?from=business";
-      else a.href = ACCOUNT + "?from=websites&next=" + next + (reg ? "&mode=register" : "");
+    // Jede Anmeldung beginnt mit der HAVIKO ID. Alte Verweise auf login.haviko.de werden umgeleitet.
+    document.querySelectorAll('a[href^="https://login.haviko.de/"]').forEach((a) => {
+      const q = [];
+      if (here !== "account") q.push("from=" + here);
+      if (a.href.includes("mode=register")) q.push("mode=register");
+      a.href = ACCOUNT + (q.length ? "?" + q.join("&") : "");
     });
   }
   async function profile() {
@@ -56,7 +58,7 @@
       '<p class="hvid-sec">Produkte</p>' +
       '<a role="menuitem" href="https://builder.haviko.de/">' + svg(I.layout) + "Website Builder</a>" +
       '<a role="menuitem" href="/domains/">' + svg(I.at) + "Domains</a>" +
-      '<a role="menuitem" href="/gastro/">' + svg(I.fork) + "Gastronomie</a>" +
+      '<a role="menuitem" href="https://login.haviko.de/">' + svg(I.fork) + "Haviko Business</a>" +
       '<a role="menuitem" href="https://gastportal.haviko.de/">' + svg(I.bag) + "Gastportal</a>" +
       '<a role="menuitem" class="hvid-out" href="' + ACCOUNT + '?logout=1">' + svg(I.logout) + "Abmelden</a></div></div>";
     const btn = box.querySelector(".hvid-btn"), menu = box.querySelector(".hvid-menu");
