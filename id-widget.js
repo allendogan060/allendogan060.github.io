@@ -3,7 +3,7 @@
   const SUPABASE_URL = "https://dlapwemckfhxklytbqkk.supabase.co";
   const KEY = "sb_publishable_VeeQLARNn-sULZ4snvp3HA_Hd78H5RN";
   const COOKIE = "haviko_id_session";
-  const ACCOUNT = "https://account.haviko.de/";
+  const ACCOUNT = "https://id.haviko.de/";
   const path = location.pathname;
   const here = path.startsWith("/gastro") ? "business" : path.startsWith("/websites") ? "builder" : path.startsWith("/domains") ? "domains" : "account";
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
