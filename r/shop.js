@@ -17,6 +17,32 @@ let view = "order";
 let selectedCategory = "";
 const sections = [];
 
+// Herkunft von der Restaurant-Website (Statistik "Website-Besuch, Klick, Bestellung, Umsatz").
+// Nur feste Werte; gilt in diesem Tab bis zu 12 Stunden; die Adresse wird danach bereinigt.
+const sourceKey = `haviko-pickup-source:${publicID}`;
+const siteSlug = /^[a-z0-9][a-z0-9-]{2,38}[a-z0-9]$/;
+const campaigns = new Set(["flyer", "qr", "social", "newsletter", "google", "aktion"]);
+const attribution = (() => {
+  let found = null;
+  if (query.get("src") === "website" && siteSlug.test(query.get("site") ?? "")) {
+    found = { source: "website", site: query.get("site"), campaign: campaigns.has(query.get("c")) ? query.get("c") : null, at: Date.now() };
+    try { sessionStorage.setItem(sourceKey, JSON.stringify(found)); } catch {}
+  } else {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(sourceKey));
+      if (saved?.source === "website" && siteSlug.test(saved.site ?? "") && Date.now() - Number(saved.at) < 12 * 3600 * 1000) {
+        found = { source: "website", site: saved.site, campaign: campaigns.has(saved.campaign) ? saved.campaign : null, at: Number(saved.at) };
+      }
+    } catch {}
+  }
+  if (["src", "site", "c"].some((key) => query.has(key))) {
+    const clean = new URL(location.href);
+    for (const key of ["src", "site", "c"]) clean.searchParams.delete(key);
+    try { history.replaceState(null, "", clean.pathname + clean.search + clean.hash); } catch {}
+  }
+  return found;
+})();
+
 async function rpc(name, payload) {
   const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
     method: "POST",
@@ -24,8 +50,25 @@ async function rpc(name, payload) {
     body: JSON.stringify(payload)
   });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.message || "request_failed");
+  if (!response.ok) {
+    const failure = new Error(result.message || "request_failed");
+    failure.code = result.code;
+    throw failure;
+  }
   return result;
+}
+
+// Bestellung anlegen; mit Herkunft über die Website, sonst wie bisher.
+async function createOrder(params) {
+  if (!attribution) return rpc("create_direct_pickup_order", params);
+  try {
+    return await rpc("create_direct_pickup_order_attributed", {
+      ...params, p_source: "website", p_site: attribution.site, p_campaign: attribution.campaign
+    });
+  } catch (error) {
+    if (error.code !== "PGRST202") throw error;
+    return rpc("create_direct_pickup_order", params);
+  }
 }
 
 function render(menu) {
@@ -213,7 +256,7 @@ el("checkout").addEventListener("submit", async (event) => {
   try { sessionStorage.setItem(storageKey, JSON.stringify({ requestID })); } catch {}
   el("message").textContent = "Bestellung wird gesendet …";
   try {
-    const result = await rpc("create_direct_pickup_order", {
+    const result = await createOrder({
       p_public_id: publicID,
       p_request_id: requestID,
       p_name: el("name").value,
@@ -230,6 +273,10 @@ el("checkout").addEventListener("submit", async (event) => {
       el("message").textContent = "Der Mindestbestellwert für die Abholung ist noch nicht erreicht.";
     } else if (["price_changed", "product_unavailable"].includes(error.message)) {
       el("message").textContent = "Die Speisekarte hat sich geändert. Lade sie neu und prüfe deinen Warenkorb.";
+    } else if (error.message === "shop_busy") {
+      el("message").textContent = "Gerade gehen sehr viele Bestellungen ein. Bitte sende deine Bestellung in einer Minute erneut.";
+    } else if (error.message === "on_site_payment_disabled") {
+      el("message").textContent = "Dieses Restaurant nimmt online nur vorab bezahlte Bestellungen an. Bestelle bitte im Haviko Gastportal.";
     } else {
       el("message").textContent = "Bestellung konnte nicht bestätigt werden. Du kannst denselben Auftrag erneut senden.";
     }
@@ -237,7 +284,15 @@ el("checkout").addEventListener("submit", async (event) => {
   }
 });
 
+function showSiteLink() {
+  const link = el("site-link");
+  if (!link || !attribution) return;
+  link.href = `https://sites.haviko.de/${attribution.site}`;
+  link.hidden = false;
+}
+
 async function load() {
+  showSiteLink();
   if (!uuid.test(publicID)) {
     el("message").textContent = "Öffne den Abhollink deines Restaurants.";
     return;

@@ -43,3 +43,6 @@ a { color: #075d46; }
 #order-timeline li { position: relative; display: flex; justify-content: space-between; gap: 12px; border-left: 2px solid #d5eade; padding: 8px 0 8px 14px; color: #06483c; }
 #order-timeline li::before { content: ""; position: absolute; left: -5px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: #087354; }
 #order-timeline time { color: #40594e; font-size: .85rem; }
+.site-link { position: absolute; top: 14px; left: max(16px, calc((100% - 760px) / 2)); display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 8px 14px 8px 10px; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; font-weight: 650; font-size: .9rem; text-decoration: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.site-link:hover { background: rgba(255,255,255,.26); }
+.site-link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
