@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /fahrer/
+
+Sitemap: https://haviko.de/sitemap.xml
