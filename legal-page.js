@@ -13,7 +13,7 @@
 // - A block whose lines all read "Bezeichnung: Wert" becomes a fact card; a
 //   short first line without colon above such lines is the card's title.
 // - A paragraph starting with a short "Bezeichnung:" gets a bold label.
-// - "Abschnitt 7a" links to that section, https:// addresses and e-mail
+// - "Abschnitt 8.1" (or the older "Abschnitt 7a") links to that section, https:// addresses and e-mail
 //   addresses become links.
 (() => {
   "use strict";
@@ -48,11 +48,19 @@
       .slice(0, 60) || "abschnitt";
   }
 
-  // Splits "7a. Titel" into number, letter and text.
+  // Splits "8. Titel", "8.1 Titel" (and the older "7a. Titel") into number, sub part and text.
   function parseTitle(title) {
-    const match = /^(\d{1,3})([a-z]?)\.\s+(.+)$/.exec(String(title || "").trim());
-    if (!match) return { number: null, letter: "", text: String(title || "").trim() };
-    return { number: match[1], letter: match[2], text: match[3] };
+    const raw = String(title || "").trim();
+    const match = /^(\d{1,3})(?:([a-z])\.|\.(\d{1,2})\.?|\.)\s+(.+)$/.exec(raw);
+    if (!match) return { number: null, sub: "", label: "", idPart: "", text: raw };
+    const [, number, letter, digits, text] = match;
+    if (letter) return { number, sub: letter, label: `${number}${letter}.`, idPart: `${number}${letter}`, text };
+    if (digits) return { number, sub: digits, label: `${number}.${digits}`, idPart: `${number}-${digits}`, text };
+    return { number, sub: "", label: `${number}.`, idPart: number, text };
+  }
+
+  function refId(ref) {
+    return `abschnitt-${ref.replace(".", "-")}`;
   }
 
   function buildModel(sections) {
@@ -61,15 +69,15 @@
     let currentMain = null;
     sections.forEach((section) => {
       const parsed = parseTitle(section.title);
-      const isSub = Boolean(parsed.number && parsed.letter && currentMain && currentMain.number === parsed.number);
-      let id = parsed.number ? `abschnitt-${parsed.number}${parsed.letter}` : slugify(parsed.text);
+      const isSub = Boolean(parsed.number && parsed.sub && currentMain && currentMain.number === parsed.number);
+      let id = parsed.number ? `abschnitt-${parsed.idPart}` : slugify(parsed.text);
       while (used.has(id)) id += "-x";
       used.add(id);
       const item = {
         id,
         title: String(section.title || "").trim(),
         number: parsed.number,
-        letter: parsed.letter,
+        label: parsed.label,
         text: parsed.text,
         body: String(section.body ?? ""),
         level: isSub ? 2 : 1,
@@ -93,10 +101,12 @@
     html = html.replace(/\bhttps:\/\/[^\s<>()]+[^\s<>().,;:!?]/g, (url) => `<a href="${url}" rel="noopener">${url}</a>`);
     html = html.replace(/(^|[\s(])([A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})(?=[\s).,;:!?]|$)/g,
       (m, pre, mail) => `${pre}<a href="mailto:${mail}">${mail}</a>`);
-    html = html.replace(/\b(Abschnitt(?:en|s)?)\s+(\d{1,3}[a-z]?)\b/g, (m, word, ref) => {
-      const id = `abschnitt-${ref}`;
-      return ids.has(id) ? `${word} <a href="#${id}" class="legal-ref">${ref}</a>` : m;
-    });
+    const REF = "\\d{1,3}(?:\\.\\d{1,2}|[a-z])?";
+    const refList = new RegExp(`\\b(Abschnitt(?:en|e|s)?)\\s+(${REF}(?:(?:,\\s*|\\s+(?:und|bis|oder)\\s+)${REF})*)(?![\\w.]\\d)`, "g");
+    html = html.replace(refList, (m, word, refs) => `${word} ${refs.replace(new RegExp(REF, "g"), (ref) => {
+      const id = refId(ref);
+      return ids.has(id) ? `<a href="#${id}" class="legal-ref">${ref}</a>` : ref;
+    })}`);
     return html;
   }
 
@@ -156,7 +166,7 @@
   function headingHTML(item) {
     const tag = item.level === 2 ? "h3" : "h2";
     const number = item.number
-      ? `<span class="legal-num">${escapeHTML(item.number + item.letter)}.</span> `
+      ? `<span class="legal-num">${escapeHTML(item.label)}</span> `
       : "";
     return `<${tag} class="legal-heading"><a class="legal-anchor" href="#${item.id}" aria-label="Link zu diesem Abschnitt" title="Link zu diesem Abschnitt">${ICON_LINK}</a>${number}${escapeHTML(item.text)}</${tag}>`;
   }
@@ -164,7 +174,7 @@
   function tocHTML(items) {
     const mains = items.filter((item) => item.level === 1);
     const entry = (item) => {
-      const number = item.number ? `<span class="legal-toc-num">${escapeHTML(item.number + item.letter)}.</span>` : "";
+      const number = item.number ? `<span class="legal-toc-num">${escapeHTML(item.label)}</span>` : "";
       return `<a href="#${item.id}" data-toc="${item.id}">${number}<span>${escapeHTML(item.text)}</span></a>`;
     };
     return `<ol class="legal-toc-list">${mains.map((main) => `
@@ -206,9 +216,9 @@
           <button type="button" class="legal-print" data-print>${ICON_PRINT}<span>Drucken oder als PDF sichern</span></button>
         </header>
         ${withToc ? `
-        <nav class="legal-toc" aria-label="Auf dieser Seite">
-          <details class="legal-toc-box" open>
-            <summary>${ICON_LIST}<span>Auf dieser Seite</span>${ICON_CHEVRON}</summary>
+        <nav class="legal-toc" aria-label="Inhaltsverzeichnis">
+          <details class="legal-toc-box">
+            <summary>${ICON_LIST}<span>Inhaltsverzeichnis</span>${ICON_CHEVRON}</summary>
             ${tocHTML(items)}
           </details>
         </nav>` : ""}
@@ -228,9 +238,8 @@
   function setupToc(root) {
     const box = root.querySelector(".legal-toc-box");
     const mobile = window.matchMedia("(max-width: 1023px)");
-    const syncOpen = () => { if (box) box.open = !mobile.matches; };
-    syncOpen();
-    if (mobile.addEventListener) mobile.addEventListener("change", syncOpen);
+    // The table of contents starts collapsed on every screen size and opens on click.
+    if (box) box.open = false;
 
     // Close the collapsible list on small screens after picking an entry.
     root.querySelectorAll(".legal-toc a").forEach((link) => {
