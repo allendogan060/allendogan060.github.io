@@ -33,10 +33,25 @@
       a.href = ACCOUNT + (q.length ? "?" + q.join("&") : "");
     });
   }
+  // Sitzungsdienst auf id.haviko.de (08.12.2026): erneuert serverseitig, Refresh-Token im HttpOnly-Cookie.
+  // Einfache Anfrage (text/plain), also ohne CORS-Vorabfrage. null = nicht erreichbar, dann wie bisher selbst erneuern.
+  async function sessionToken() {
+    if (location.protocol !== "https:" || !/(^|\.)haviko\.de$/.test(location.hostname)) return null;
+    try {
+      const r = await fetch("https://id.haviko.de/session/token", { method: "POST", credentials: "include", headers: { "Content-Type": "text/plain" }, body: '{"kind":"id"}' });
+      const v = await r.json().catch(() => null);
+      return v ? { status: r.status, v: v } : null;
+    } catch (e) { return null; }
+  }
   async function profile() {
     let s = readCookie();
-    if (!s || !s.refresh_token) return null;
+    if (!s || !(s.access_token || s.refresh_token)) return null;
     if (!s.expires_at || s.expires_at * 1000 - Date.now() < 60000) {
+      const api = await sessionToken();
+      if (api && api.status === 401) return null;
+      if (api && api.status === 200 && api.v.access_token) s = { access_token: api.v.access_token, expires_at: api.v.expires_at };
+    }
+    if (s.refresh_token && (!s.expires_at || s.expires_at * 1000 - Date.now() < 60000)) {
       const r = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: s.refresh_token }) });
       if (!r.ok) return null;
       s = await r.json();
