@@ -458,3 +458,4 @@ a.hvl-suite:hover { transform: translateY(-3px); box-shadow: var(--hv-shadow-lif
   .hvl-hgrid figcaption { font-size: 11.5px; padding: 4px 9px; }
 }
 .hvl-price b, .hvl-family-6 .hvl-soon { white-space: nowrap; }
+.hvl-device { justify-self: start; padding: 4px 9px; border-radius: 999px; background: rgba(9,115,92,.07); color: var(--hv-muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
