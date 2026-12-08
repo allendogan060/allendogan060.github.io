@@ -144,6 +144,7 @@ mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padd
 .hc-tone-teal { background: linear-gradient(160deg, #14a8a0, #0b6a66); }
 .hc-tone-violet { background: linear-gradient(160deg, #7c5ce6, #3d2a9e); }
 .hc-tone-orange { background: linear-gradient(160deg, #ee7a3a, #b0471a); }
+.hc-tone-gold { background: linear-gradient(160deg, #e8b33a, #a87708); }
 .hc-tone-slate { background: linear-gradient(160deg, #5f7a86, #304750); }
 
 /* Listen */
