@@ -51,14 +51,14 @@
     if (!box) return;
     const ini = (String(p.display_name || p.email || "?").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2) || "?").toUpperCase();
     const av = p.avatar_url && /^https:\/\//.test(p.avatar_url) ? '<img src="' + esc(p.avatar_url) + '" alt="">' : esc(ini);
-    box.innerHTML = '<div class="hvid"><button class="hvid-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="HAVIKO ID">' + av + '</button>' +
+    box.innerHTML = '<div class="hvid"><button class="hvid-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="haviko. ID">' + av + '</button>' +
       '<div class="hvid-menu" role="menu" hidden>' +
-      '<div class="hvid-head"><span class="hvid-av">' + av + '</span><span><b>' + esc(p.display_name || "HAVIKO ID") + '</b><em>' + esc(p.haviko_id) + "</em></span></div>" +
+      '<div class="hvid-head"><span class="hvid-av">' + av + '</span><span><b>' + esc(p.display_name || "haviko. ID") + '</b><em>' + esc(p.haviko_id) + "</em></span></div>" +
       '<a role="menuitem" class="hvid-main" href="' + ACCOUNT + '">' + svg(I.user) + "Konto verwalten</a>" +
       '<p class="hvid-sec">Produkte</p>' +
       '<a role="menuitem" href="https://builder.haviko.de/">' + svg(I.layout) + "Website Builder</a>" +
       '<a role="menuitem" href="/domains/">' + svg(I.at) + "Domains</a>" +
-      '<a role="menuitem" href="https://login.haviko.de/">' + svg(I.fork) + "Haviko Business</a>" +
+      '<a role="menuitem" href="https://login.haviko.de/">' + svg(I.fork) + "haviko. Business</a>" +
       '<a role="menuitem" href="https://gastportal.haviko.de/">' + svg(I.bag) + "Gastportal</a>" +
       '<a role="menuitem" class="hvid-out" href="' + ACCOUNT + '?logout=1">' + svg(I.logout) + "Abmelden</a></div></div>";
     const btn = box.querySelector(".hvid-btn"), menu = box.querySelector(".hvid-menu");

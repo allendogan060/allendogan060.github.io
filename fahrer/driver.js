@@ -114,7 +114,7 @@ el("photo").onchange = async () => {
     openTab("workspace");
     await refresh();
   } catch {
-    message("Kein gültiger HAVIKO-Liefercode erkannt.");
+    message("Kein gültiger haviko.-Liefercode erkannt.");
   }
 };
 

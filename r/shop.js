@@ -276,7 +276,7 @@ el("checkout").addEventListener("submit", async (event) => {
     } else if (error.message === "shop_busy") {
       el("message").textContent = "Gerade gehen sehr viele Bestellungen ein. Bitte sende deine Bestellung in einer Minute erneut.";
     } else if (error.message === "on_site_payment_disabled") {
-      el("message").textContent = "Dieses Restaurant nimmt online nur vorab bezahlte Bestellungen an. Bestelle bitte im Haviko Gastportal.";
+      el("message").textContent = "Dieses Restaurant nimmt online nur vorab bezahlte Bestellungen an. Bestelle bitte im haviko. Gastportal.";
     } else {
       el("message").textContent = "Bestellung konnte nicht bestätigt werden. Du kannst denselben Auftrag erneut senden.";
     }
@@ -310,7 +310,7 @@ async function load() {
     const shop = await rpc("direct_pickup_menu", { p_public_id: publicID });
     if (!shop?.menu?.length) throw new Error("shop_unavailable");
     el("restaurant").textContent = shop.name;
-    document.title = `${shop.name} · HAVIKO Abholshop`;
+    document.title = `${shop.name} · haviko.-Abholshop`;
     el("hours").textContent = shop.opening_hours ?? "";
     el("description").textContent = shop.description ?? "";
     el("address").textContent = shop.address ?? "";

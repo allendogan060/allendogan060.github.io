@@ -190,7 +190,7 @@
       ? new Date(doc.updated_at).toLocaleDateString("de-DE", { year: "numeric", month: "long", day: "numeric" })
       : null;
 
-    document.title = `${doc.title} | HAVIKO`;
+    document.title = `${doc.title} | haviko.`;
 
     const sectionsHTML = items.map((item) => {
       const classes = ["legal-section", item.level === 2 ? "legal-sub" : "legal-main-section"];
@@ -211,7 +211,7 @@
             <span aria-hidden="true">·</span>
             <span>Fassung ${escapeHTML(doc.version)}</span>
             <span aria-hidden="true">·</span>
-            <span>gilt für alle Angebote von HAVIKO</span>
+            <span>gilt für alle Angebote von haviko.</span>
           </p>
           <button type="button" class="legal-print" data-print>${ICON_PRINT}<span>Drucken oder als PDF sichern</span></button>
         </header>
