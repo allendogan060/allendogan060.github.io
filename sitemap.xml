@@ -9,11 +9,11 @@
   <url><loc>https://haviko.de/datenschutz/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://haviko.de/nutzungsbedingungen/</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <!-- helpcenter:start -->
-  <url><loc>https://haviko.de/helpcenter/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://haviko.de/helpcenter/erste-schritte/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://haviko.de/helpcenter/haviko-id/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://haviko.de/helpcenter/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://haviko.de/helpcenter/erste-schritte/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://haviko.de/helpcenter/haviko-id/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://haviko.de/helpcenter/plus/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://haviko.de/helpcenter/studio/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://haviko.de/helpcenter/studio/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://haviko.de/helpcenter/workspace/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://haviko.de/helpcenter/education/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://haviko.de/helpcenter/haviki/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -25,8 +25,8 @@
   <url><loc>https://haviko.de/helpcenter/kiosk/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://haviko.de/helpcenter/gastportal/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://haviko.de/helpcenter/reservierungen/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://haviko.de/helpcenter/konto-und-datenschutz/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://haviko.de/helpcenter/fehlerbehebung/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://haviko.de/helpcenter/konto-und-datenschutz/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://haviko.de/helpcenter/fehlerbehebung/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://haviko.de/helpcenter/business/abholung-einrichten/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/business/aktionen-und-coupons/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/business/allergene-und-zusatzstoffe/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -83,7 +83,7 @@
   <url><loc>https://haviko.de/helpcenter/education/quiz-erstellen/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/education/quiz-spielrunde/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/education/quiz-ueberblick/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/erste-schritte/apps-und-geraete/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/erste-schritte/apps-und-geraete/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/erste-schritte/haviko-id-anlegen/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/erste-schritte/produkte-ueberblick/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/erste-schritte/support-kontaktieren/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -106,7 +106,7 @@
   <url><loc>https://haviko.de/helpcenter/fehlerbehebung/gastro-restaurant-nicht-sichtbar/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/fehlerbehebung/gastro-tse-fehler/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/fehlerbehebung/seite-aktualisieren-cache-leeren/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/fehlerbehebung/speicher-voll/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/fehlerbehebung/speicher-voll/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/gastportal/abholung-bestellen/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/gastportal/am-tisch-bestellen/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/gastportal/anmelden-mit-haviko-id/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -148,13 +148,13 @@
   <url><loc>https://haviko.de/helpcenter/haviko-id/apps-und-zugaenge/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/haviko-id/ausweichwege-ohne-geraet/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/haviko-id/backup-codes/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/haviko-id/daten-exportieren/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/haviko-id/daten-exportieren/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/haviko-id/email-adresse-aendern/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/haviko-id/geraete-und-sitzungen/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/haviko-id/haviko-id-nummer/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/haviko-id/haviko-id-verwalten/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/haviko-id/konto-gesperrt/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/haviko-id/konto-loeschen/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/haviko-id/konto-loeschen/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/haviko-id/letzte-aktivitaeten/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/haviko-id/name-und-profilbild/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/haviko-id/passwort-aendern/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -185,9 +185,9 @@
   <url><loc>https://haviko.de/helpcenter/kiosk/kiosk-einrichten/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/kiosk/kuechendisplay/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/konto-und-datenschutz/cookies-und-speicher/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/konto-und-datenschutz/daten-herunterladen-und-loeschen/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/konto-und-datenschutz/daten-herunterladen-und-loeschen/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/konto-und-datenschutz/datenschutz-auf-einen-blick/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/konto-und-datenschutz/datenschutz-im-konto/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/konto-und-datenschutz/datenschutz-im-konto/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/konto-und-datenschutz/einwilligungen-verwalten/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/konto-und-datenschutz/fragen-zum-datenschutz/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/kurier/bezahlung-bei-lieferung/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -234,7 +234,7 @@
   <url><loc>https://haviko.de/helpcenter/studio/images-bild-verkleinern/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/studio/images-bild-zuschneiden/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/studio/images-ueberblick/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/studio/meine-dateien/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/studio/meine-dateien/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/studio/password-merksatz-pruefen/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/studio/password-ueberblick/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/studio/pdf-seiten-bearbeiten/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -258,12 +258,12 @@
   <url><loc>https://haviko.de/helpcenter/studio/signature-team-signaturen/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/studio/signature-ueberblick/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/studio/studio-analytics/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/studio/studio-apps-finden/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/studio/studio-datei-loeschen/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/studio/studio-dateien-geraete/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/studio/studio-apps-finden/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/studio/studio-datei-loeschen/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/studio/studio-dateien-geraete/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/studio/studio-dateien-suchen-sortieren/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/studio/studio-ios-app/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://haviko.de/helpcenter/studio/studio-ueberblick/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/studio/studio-ios-app/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://haviko.de/helpcenter/studio/studio-ueberblick/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/studio/text-ueberblick/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/studio/text-umwandeln-bereinigen/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://haviko.de/helpcenter/studio/timer-stoppuhr/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
