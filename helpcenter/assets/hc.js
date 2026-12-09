@@ -5,6 +5,9 @@
   const SUPABASE_URL = "https://dlapwemckfhxklytbqkk.supabase.co";
   const SUPABASE_KEY = "sb_publishable_VeeQLARNn-sULZ4snvp3HA_Hd78H5RN";
   const FEEDBACK = true;
+  // Illustrationen (haviko.-Satz) erst bei Bedarf laden, von der eigenen Adresse (CSP script-src 'self').
+  let illuModule = null;
+  const illustrations = () => (illuModule ||= import(BASE + "/assets/illustrations.js?v=e21c62d3e6").catch(() => null));
   document.documentElement.classList.add("js");
 
   // ---------- Normalisieren ----------
@@ -235,7 +238,9 @@
         const s = document.createElement("strong"); s.textContent = "Keine Treffer für „" + q + "“.";
         const p = document.createElement("p"); p.textContent = "Prüfe die Schreibweise, nutze allgemeinere Begriffe oder schau in die Bereiche auf der Startseite. Wir helfen dir auch gern persönlich.";
         const a = document.createElement("a"); a.href = "https://support.haviko.de/"; a.textContent = "Support kontaktieren";
-        li.append(s, p, a); out.appendChild(li); return;
+        li.append(s, p, a); out.appendChild(li);
+        illustrations().then((m) => { if (m && li.isConnected) li.insertAdjacentHTML("afterbegin", m.illustration("no-results", { size: 140, className: "hc-empty-illu" })); });
+        return;
       }
       for (const r of shown) {
         const li = document.createElement("li");

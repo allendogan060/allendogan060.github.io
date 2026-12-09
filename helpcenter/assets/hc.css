@@ -270,6 +270,7 @@ mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padd
 .hc-result-d { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; }
 .hc-empty { padding: 22px; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--muted); }
 .hc-empty strong { color: var(--ink); }
+.hc-empty-illu { display: block; max-width: 100%; height: auto; margin: 0 0 12px; }
 
 /* Fußzeile (wie haviko.de) */
 .hc-foot { padding: 54px 0 28px; background: #0b2f29; color: rgba(255, 255, 255, .7); }
